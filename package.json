@@ -1,0 +1,22 @@
+{
+  "name": "carrom",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test \"tests/*.test.js\"",
+    "balance": "node tests/balance.js"
+  },
+  "dependencies": {
+    "@fontsource/hind": "^6.0.0",
+    "@fontsource/kalam": "^6.0.0",
+    "@fontsource/rozha-one": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}
