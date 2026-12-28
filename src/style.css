@@ -46,7 +46,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* the credit book */
 .page { position: fixed; visibility: hidden; overflow: auto; background: linear-gradient(90deg, transparent 2.35rem, var(--margin) 2.35rem calc(2.35rem + 1.5px), transparent calc(2.35rem + 1.5px) calc(2.35rem + 4px), var(--margin) calc(2.35rem + 4px) calc(2.35rem + 5.5px), transparent calc(2.35rem + 5.5px)), repeating-linear-gradient(transparent 0 calc(2rem - 1px), var(--rule) calc(2rem - 1px) 2rem) var(--paper); }
-[data-screen='menu'] #menu, [data-screen='pause'] #paused, [data-screen='over'] #over { visibility: visible; }
+[data-screen='menu'] #menu, [data-screen='pause'] #paused, [data-screen='over'] #over, [data-screen='lobby'] #lobby { visibility: visible; }
 #menu { inset: 0 auto 0 0; width: min(29rem, 44%); display: flex; flex-direction: column; justify-content: center; justify-content: safe center; padding: 1.4rem 1.6rem 1.4rem 3.6rem; box-shadow: 6px 0 30px rgb(0 0 0 / .5); }
 h1 { font: 400 3.6rem/1 'Rozha One', serif; color: var(--red); }
 h1 span { display: block; font-size: 2.1rem; line-height: 1.25; color: var(--ink); }
@@ -60,7 +60,7 @@ h1 span { display: block; font-size: 2.1rem; line-height: 1.25; color: var(--ink
 .row.next { background: var(--ink); color: var(--paper); }
 .row.next:is(:hover, :focus-visible) { background: var(--cloth); }
 .row:disabled { cursor: default; opacity: .62; }
-#two { margin-top: .5rem; border-top: 2px solid var(--ink); border-radius: 0 0 4px 4px; padding-top: .7rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; margin-top: .5rem; padding-top: .3rem; border-top: 2px solid var(--ink); }
 .sum { margin-top: .9rem; padding-left: .6rem; font: 700 1.25rem/1.4 Kalam, cursive; color: var(--red); }
 .slip { top: 50%; left: 50%; translate: -50% -50%; width: min(26rem, calc(100% - 1.5rem)); max-height: calc(100% - 1.5rem); padding: 1.6rem 1.6rem 1.4rem 3.4rem; border-radius: 4px; box-shadow: 0 14px 50px rgb(0 0 0 / .6); }
 h2 { font: 400 2.3rem/1.15 'Rozha One', serif; color: var(--red); }
@@ -72,6 +72,17 @@ dl .total { border-top: 2px solid var(--ink); font-weight: 700; font-size: 1.25r
 .go { width: 100%; min-height: 3.2rem; margin-top: 1rem; padding: .55rem 1rem .4rem; border-radius: 6px; background: var(--red); color: #fff; font-size: 1.25rem; font-weight: 700; }
 .go:hover { background: #bf2a20; }
 .plain { margin-right: 1.25rem; min-height: 2.75rem; margin-top: .3rem; text-decoration: underline; text-underline-offset: .2em; font-weight: 500; }
+[hidden] { display: none !important; }
+#l-code { display: block; margin-top: .4rem; font: 700 3.2rem/1.25 Kalam, cursive; letter-spacing: .14em; -webkit-user-select: text; user-select: text; }
+#l-note { min-height: 4.5rem; margin-top: .3rem; }
+#share:disabled { opacity: .55; cursor: default; }
+#join { display: grid; grid-template-columns: 1fr auto; gap: .3rem .6rem; margin-top: 1.4rem; }
+#join label { grid-column: 1 / -1; font-weight: 700; }
+#code { min-width: 0; height: 3rem; padding: .3rem .8rem .1rem; border: 2px solid var(--ink); border-radius: 6px; background: #fffaf0; color: var(--ink); font: 700 1.6rem/1 Kalam, cursive; letter-spacing: .14em; text-transform: uppercase; -webkit-user-select: text; user-select: text; }
+#join button { min-width: 5.5rem; padding-top: .15rem; border-radius: 6px; background: var(--ink); color: var(--paper); font-size: 1.125rem; font-weight: 700; }
+#join button:hover { background: var(--cloth); }
+#problem, #o-note { color: var(--red); font-weight: 700; }
+#problem:not(:empty), #o-note:not(:empty) { margin-top: .8rem; }
 .slip ul { padding-left: 1.1rem; font-size: .9688rem; line-height: 1.4; }
 .slip li { margin-top: .35rem; }
 .keys { margin-top: .6rem; font-size: .9375rem; line-height: 1.4; }
@@ -100,7 +111,7 @@ dl .total { border-top: 2px solid var(--ink); font-weight: 700; font-size: 1.25r
   .row { padding: .15rem .5rem .05rem; }
   .row b { font-size: 1.125rem; }
   .row span { font-size: .8125rem; }
-  #two { margin-top: .2rem; padding-top: .3rem; }
+  .pair { margin-top: .2rem; padding-top: .15rem; }
   .sum { margin-top: .2rem; font-size: 1rem; }
   .seat { font-size: 1rem; }
   #toast { max-width: 25vw; font-size: .9375rem; }

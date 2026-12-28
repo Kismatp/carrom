@@ -11,9 +11,11 @@ const DRAG = 165; // powdered plywood
 const CUSHION = 0.74;
 const BOUNCE = 0.93;
 export const STEP = 1 / 480;
+/** Square roots are exact in every browser and Math.hypot is not, so two phones always agree on a shot. */
+const size = (x, y) => Math.sqrt(x * x + y * y);
 export const POCKETS = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, y]) => ({ x: x * POCKET.at, y: y * POCKET.at }));
 
-const disc = (id, kind, x, y, size) => ({ id, kind, x, y, vx: 0, vy: 0, r: size.r, m: size.m, on: true });
+const disc = (id, kind, x, y, type) => ({ id, kind, x, y, vx: 0, vy: 0, r: type.r, m: type.m, on: true });
 
 export class Table {
   constructor() {
@@ -43,7 +45,7 @@ export class Table {
     t.striker = t.discs.at(-1);
     return t;
   }
-  free(x, y, r, but) { return this.discs.every((d) => !d.on || d === but || Math.hypot(d.x - x, d.y - y) > d.r + r + 0.01); }
+  free(x, y, r, but) { return this.discs.every((d) => !d.on || d === but || size(d.x - x, d.y - y) > d.r + r + 0.01); }
   /** Puts the striker on a line; false if a coin is in the way. side 1 is the near player, -1 the far one. */
   place(x, side) {
     const s = this.striker;
@@ -81,7 +83,7 @@ export class Table {
     const all = this.discs;
     for (const d of all) {
       if (!d.on || !(d.vx || d.vy)) continue;
-      const v = Math.hypot(d.vx, d.vy);
+      const v = size(d.vx, d.vy);
       const left = v - DRAG * dt;
       if (left <= 0) { d.vx = d.vy = 0; continue; }
       d.vx *= left / v;
@@ -91,7 +93,7 @@ export class Table {
       if (Math.abs(d.x) > 30 && Math.abs(d.y) > 30) {
         const px = Math.sign(d.x) * POCKET.at;
         const py = Math.sign(d.y) * POCKET.at;
-        if (Math.hypot(d.x - px, d.y - py) < POCKET.r) {
+        if (size(d.x - px, d.y - py) < POCKET.r) {
           this.events.push({ type: 'pocket', disc: d, kind: d.kind, x: px, y: py, vx: d.vx, vy: d.vy });
           d.on = false;
           d.vx = d.vy = 0;

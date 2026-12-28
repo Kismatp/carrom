@@ -37,6 +37,7 @@ export class View {
     this.eye = new THREE.Vector3(0, 100, 100);
     this.look = new THREE.Vector3();
     this.yaw = 0; // 0: near player's seat, 1: far player's
+    this.way = 1; // -1 when the board is turned round
     this.shake = 0;
     this.dying = [];
     this.puffs = [];
@@ -207,6 +208,12 @@ export class View {
     this.discs = table.discs.map((d) => { const o = this.make(d.kind); o.rotation.y = Math.random() * 6; o.userData.was = [d.x, d.y]; return o; });
     this.won = [[], []];
   }
+  /** Sets out the pocketed coins again after the table was changed from outside. owner(kind) gives a player. */
+  pile(owner) {
+    this.dying.length = 0;
+    this.won = [[], []];
+    for (const d of this.table.discs) if (!d.on && d.kind !== 's') this.won[owner(d.kind)].push(d.id);
+  }
 
   #guide() {
     const g = (this.guide = new THREE.Group());
@@ -256,9 +263,15 @@ export class View {
     this.rival.group.position.set(0, TABLE, -OUT - SEAT);
     this.scene.add(this.rival.group);
   }
+  /** Turns the board round, so the second player online also has their own side near them. */
+  face(player) {
+    this.way = player ? -1 : 1;
+    this.boardGroup.rotation.y = this.guide.rotation.y = player ? Math.PI : 0;
+  }
   /** Where the far player's hand should be, in their own space. */
   reach(x, y, angle) {
     if (!this.rival) return;
+    if (this.way < 0 && angle !== undefined) { x = -x; y = -y; angle += Math.PI; }
     this.rival.reach = angle === undefined ? null : { x: x - Math.cos(angle) * 4.6, y: -TABLE + 0.4, z: y - Math.sin(angle) * 4.6 + OUT + SEAT, turn: Math.PI / 2 - angle };
   }
   pocketed(e) { this.dying.push({ o: this.discs[e.disc.id], disc: e.disc, x: e.x, z: e.y, vx: e.vx * 0.12, vz: e.vy * 0.12, y: 0, vy: 0, t: 0 }); }
@@ -309,7 +322,7 @@ export class View {
   ground(px, py) {
     const p = new THREE.Vector3((px / innerWidth) * 2 - 1, 1 - (py / innerHeight) * 2, 0.5).unproject(this.camera).sub(this.camera.position);
     const k = (HIGH - this.camera.position.y) / p.y;
-    return { x: this.camera.position.x + p.x * k, y: this.camera.position.z + p.z * k };
+    return { x: (this.camera.position.x + p.x * k) * this.way, y: (this.camera.position.z + p.z * k) * this.way };
   }
   /** Pixels for one centimetre along the striker's line. */
   scale() { return Math.abs(this.screen(1, HIGH, 25)[0] - this.screen(0, HIGH, 25)[0]); }

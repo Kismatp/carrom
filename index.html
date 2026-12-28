@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0d1522" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="description" content="Carrom in a Nepali tea shop. Beat the five regulars, or a friend on the same screen. Loser pays for the tea." />
+    <meta name="description" content="Carrom in a Nepali tea shop. Beat the five regulars, or a friend, on one screen or online. Loser pays for the tea." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%234d2112'/><rect x='12' y='12' width='76' height='76' fill='%23e3b574'/><circle cx='50' cy='50' r='22' fill='%23c4202c'/><circle cx='50' cy='50' r='12' fill='none' stroke='%23ffb3a0' stroke-width='3'/></svg>" />
     <title>Tea Shop Carrom</title>
   </head>
@@ -29,9 +29,31 @@
       <h1><span lang="ne">चिया पसल</span> Carrom</h1>
       <p class="lead">Loser pays for the tea.</p>
       <ol id="regulars"></ol>
-      <button class="row" id="two"><b>Two players</b><span>One screen, take turns</span></button>
+      <div class="pair">
+        <button class="row" id="two"><b>Two players</b><span>One screen, take turns</span></button>
+        <button class="row" id="online"><b>Play online</b><span>Send a friend a link</span></button>
+      </div>
       <p class="sum" id="sum"></p>
     </main>
+
+    <section class="page slip" id="lobby" aria-label="Play online">
+      <h2 id="l-title"></h2>
+      <div id="pick">
+        <button class="go" id="invite">Invite a friend</button>
+        <form id="join">
+          <label for="code">Got a code?</label>
+          <input id="code" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" />
+          <button>Join</button>
+        </form>
+      </div>
+      <div id="table">
+        <output id="l-code"></output>
+        <p id="l-note" role="status"></p>
+        <button class="go" id="share"></button>
+      </div>
+      <p id="problem" role="alert"></p>
+      <button class="plain" id="l-back"></button>
+    </section>
 
     <section class="page slip" id="paused" aria-label="Paused">
       <h2>Paused</h2>
@@ -56,6 +78,7 @@
         <div><dt>The queen</dt><dd id="o-queen"></dd></div>
         <div class="total"><dt>Points</dt><dd id="o-points"></dd></div>
       </dl>
+      <p id="o-note" role="status"></p>
       <button class="go" id="next"></button>
       <button class="plain" id="shop">Back to the shop</button>
     </section>

@@ -8,6 +8,8 @@ export const REGULARS = [
   { id: 'kale', name: 'काले दाइ', about: 'Microbus driver. Plays like he drives.', skin: '#8f5a37', top: '#22252b', collar: '#e0a92a', hair: '#0e0b0a', style: 'quiff', moustache: true, size: 1.04, laugh: 'man' },
   { id: 'bajyai', name: 'बज्यै', about: '85 years old. Has not lost in fifty of them.', skin: '#bd8259', top: '#a3204a', shawl: '#e7b93c', hair: '#dcd8d0', style: 'bun', glasses: true, wrinkles: true, tika: true, size: 0.9, laugh: 'woman' },
 ];
+/** Sits opposite in an online game. */
+export const FRIEND = { id: 'friend', name: 'Your friend', skin: '#c08a60', top: '#1f7a6d', collar: '#f3b63a', hair: '#1a1310', style: 'quiff', size: 0.98 };
 const mat = (color, roughness = 0.8) => new THREE.MeshStandardMaterial({ color, roughness });
 const ball = new THREE.SphereGeometry(1, 28, 20);
 const put = (parent, geo, material, x, y, z, sx = 1, sy = sx, sz = sx) => { const m = new THREE.Mesh(geo, material); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
@@ -159,6 +161,7 @@ export function person(look) {
 
   const now = { smile: 0.4, open: 0, brow: 0, tilt: 0, bow: 0, bounce: 0 };
   const gaze = v(0, 0, 20);
+  const level = new THREE.Matrix4();
   let blink = 2;
   return {
     group: g, look, talk: 0, mood: 'calm', moodFor: 0, reach: null, flick: 0, gaze: v(0, 0, 25),
@@ -197,9 +200,12 @@ export function person(look) {
       const lean = this.reach ? 1 : 0;
       body.rotation.x += ((lean ? 0.16 : 0) - body.rotation.x) * ease;
       this.flick = Math.max(0, this.flick - dt);
+      body.updateMatrix();
+      level.copy(body.matrix).invert();
       for (const a of arms) {
         const busy = this.reach && a.s === (this.reach.x > 6 ? 1 : -1);
-        if (busy) a.want.set(this.reach.x / k, (this.reach.y + 2.2) / k, this.reach.z / k - 6.2);
+        // The body leans, so undo that first or the hand ends up inside the board.
+        if (busy) a.want.set(this.reach.x, this.reach.y + 2.2, this.reach.z - 6.2 * k).applyMatrix4(level);
         else if (mood === 'think' && a.s === 1) a.want.set(5, 33, 11);
         else if (mood === 'glad') a.want.set(a.s * 20, 36 + Math.sin(t * 9 + a.s) * 3, 12);
         else a.want.set((a.s * 15) / k, 8.4 / k, 17.5 / k); // resting on the edge of the board
